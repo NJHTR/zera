@@ -67,11 +67,11 @@ beanspruchen. Das Repository wurde von `huggingwd` in `zera` umbenannt; alte Lin
 | Vorbedingung aus Demonstrationen ableiten | ✅ |
 | Lernbares symbolisches Weltmodell mit Konfidenz | ✅ |
 | Mehrschrittplan, Werkzeugfehler → Neuplanung, begrenzte Retries | ✅ |
-| Planer nutzt das Weltmodell wirklich | 🚧 M3.5 |
-| Echte Sandbox-Ausführung | 🚧 M3.5 |
+| Planer nutzt das Weltmodell wirklich | ✅ M3.5 |
+| Echte Sandbox-Ausführung | ✅ M3.5 |
 | Kontinuierliches/visuelles Weltmodell, Autonomie, Kultur | 🔭 Roadmap |
 
-**M3-Kern ist fertig und getestet; M3.5 ist der nächste Integrationsschritt.**
+**M3-Kern und M3.5-Grundlagen sind fertig und getestet. Nächstes: Skills kombinieren und Sandbox in Agent/Daemon integrieren.**
 Grenzen: [docs/m3-acceptance.md](docs/m3-acceptance.md).
 
 ## Architektur
@@ -184,7 +184,7 @@ cd apps/console && pnpm build
 - [x] M2 — eine Demo → parametrisierte Fähigkeit
 - [x] M2.5 — zwei Demos → Parameter automatisch
 - [x] M3 — Vorbedingung, symbolisches Weltmodell, Neuplanung
-- [ ] M3.5 — Planer nutzt Weltmodell, echte Sandbox
+- [x] M3.5 — Planer nutzt Weltmodell, echte Sandbox
 - [ ] M4 — kontinuierliches Lernen, Transfer, Behalten
 - [ ] M5 — eigene Ziele, offenes Curriculum
 - [ ] M6 — soziales Lernen / kumulative Kultur

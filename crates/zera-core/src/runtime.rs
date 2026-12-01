@@ -207,6 +207,11 @@ pub fn run_episode(
         let outcome = actuator.execute(&action);
         let verified = verifier.verify(&goal, &outcome);
         let step_success = outcome.success;
+        let prediction_mismatch = !prediction.expected.is_empty()
+            && prediction
+                .expected
+                .iter()
+                .any(|(key, value)| outcome.state.facts.get(key) != Some(value));
         let transition = Transition {
             before: state.clone(),
             action: action.clone(),
@@ -229,9 +234,13 @@ pub fn run_episode(
             break;
         }
 
-        if !step_success && replans < config.max_replans {
+        if (!step_success || prediction_mismatch) && replans < config.max_replans {
             let failure = Failure {
-                kind: FailureKind::ToolError,
+                kind: if step_success {
+                    FailureKind::PredictionMismatch
+                } else {
+                    FailureKind::ToolError
+                },
                 action: action.clone(),
                 expected: prediction.expected,
                 observed: state.clone(),
@@ -324,6 +333,63 @@ mod tests {
                 ]),
             )])
         }
+    }
+
+    struct MismatchPlanner;
+    impl Planner for MismatchPlanner {
+        fn plan(&self, _state: &State, _goal: &Goal, _world: &dyn WorldModel) -> Plan {
+            Plan::new(vec![
+                Action::tool("grasp", BTreeMap::new()),
+                Action::tool("place", BTreeMap::new()),
+            ])
+        }
+        fn replan(
+            &self,
+            _state: &State,
+            _goal: &Goal,
+            _world: &dyn WorldModel,
+            _failure: &Failure,
+        ) -> Plan {
+            Plan::new(vec![Action::tool("place", BTreeMap::new())])
+        }
+    }
+
+    struct MismatchActuator;
+    impl Actuator for MismatchActuator {
+        fn execute(&mut self, action: &Action) -> Outcome {
+            let Action::Tool { name, .. } = action;
+            let mut state = State::default();
+            match name.as_str() {
+                "grasp" => {
+                    state.facts.insert("mid".into(), "right".into());
+                }
+                "place" => {
+                    state.facts.insert("done".into(), "yes".into());
+                }
+                _ => {}
+            }
+            Outcome {
+                state,
+                success: true,
+                detail: "ok".into(),
+            }
+        }
+    }
+
+    struct LyingWorld;
+    impl WorldModel for LyingWorld {
+        fn predict(&self, _state: &State, action: &Action) -> Prediction {
+            let Action::Tool { name, .. } = action;
+            if name == "grasp" {
+                Prediction {
+                    expected: BTreeMap::from([("mid".into(), "wrong".into())]),
+                    confidence: 1.0,
+                }
+            } else {
+                Prediction::default()
+            }
+        }
+        fn update(&mut self, _transition: &Transition) {}
     }
 
     struct CountingWorld {
@@ -444,6 +510,25 @@ mod tests {
         assert!(!episode.success);
         assert_eq!(episode.replans, 0);
         assert_eq!(episode.steps.len(), 1);
+    }
+
+    #[test]
+    fn prediction_mismatch_triggers_replan() {
+        let mut sensor = FixedSensor(State::default());
+        let mut actuator = MismatchActuator;
+        let mut world = LyingWorld;
+        let episode = run_episode(
+            &mut sensor,
+            &mut actuator,
+            &mut world,
+            &MismatchPlanner,
+            &DoneVerifier,
+            goal(),
+            &LoopConfig::default(),
+        );
+        assert!(episode.success);
+        assert_eq!(episode.replans, 1);
+        assert_eq!(episode.steps.len(), 2);
     }
 
     #[test]

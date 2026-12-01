@@ -7,7 +7,9 @@ pub mod agent;
 pub mod memory;
 pub mod protocol;
 pub mod runtime;
+pub mod sandbox;
 pub mod skill;
+pub mod skill_planner;
 pub mod store;
 pub mod world_model;
 
@@ -18,10 +20,12 @@ pub use runtime::{
     run_episode, Action, EpisodeTrace, Failure, FailureKind, Goal, LoopConfig, Outcome, Plan,
     Planner, Prediction, Sensor, State, Step, Transition, Verifier, WorldModel,
 };
+pub use sandbox::FileSandbox;
 pub use skill::{
-    induce_skill, induce_skill_from_demos, induce_skill_from_traces, InduceError, Skill, SkillDemo,
-    SkillLibrary, SkillStep,
+    induce_skill, induce_skill_from_demos, induce_skill_from_traces, InduceError, PrepareError,
+    PreparedSkill, Skill, SkillDemo, SkillLibrary, SkillStep,
 };
+pub use skill_planner::{SkillMatch, SkillPlanner};
 pub use world_model::SymbolicWorldModel;
 
 #[cfg(test)]

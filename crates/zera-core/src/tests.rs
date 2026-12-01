@@ -298,4 +298,58 @@ mod tests {
             "bottle"
         );
     }
+
+    #[test]
+    fn prepare_skill_enforces_precondition() {
+        let dir = temp_dir("prepare");
+        let mut agent = Agent::birth(&dir).unwrap();
+        let demo = |object: &str, target: &str| crate::SkillDemo {
+            before: BTreeMap::from([("hand".into(), "empty".into())]),
+            actions: vec![
+                Action::tool(
+                    "grasp",
+                    BTreeMap::from([("object".into(), object.to_string())]),
+                ),
+                Action::tool(
+                    "place",
+                    BTreeMap::from([
+                        ("object".into(), object.to_string()),
+                        ("target".into(), target.to_string()),
+                    ]),
+                ),
+            ],
+            after: BTreeMap::new(),
+        };
+        agent
+            .teach_skill_from_traces(
+                "place_object",
+                vec![demo("cup", "table"), demo("apple", "desk")],
+                BTreeMap::from([
+                    ("placed".into(), "$object".into()),
+                    ("at".into(), "$target".into()),
+                ]),
+            )
+            .unwrap();
+        let bindings = BTreeMap::from([
+            ("object".into(), "bottle".into()),
+            ("target".into(), "shelf".into()),
+        ]);
+        let prepared = agent
+            .prepare_skill(
+                "place_object",
+                &bindings,
+                &BTreeMap::from([("hand".into(), "empty".into())]),
+            )
+            .unwrap();
+        assert_eq!(prepared.actions.len(), 2);
+
+        let err = agent
+            .prepare_skill(
+                "place_object",
+                &bindings,
+                &BTreeMap::from([("hand".into(), "full".into())]),
+            )
+            .unwrap_err();
+        assert!(err.to_string().contains("precondition"));
+    }
 }

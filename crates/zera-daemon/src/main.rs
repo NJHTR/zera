@@ -68,6 +68,23 @@ struct SkillRunBody {
 }
 
 #[derive(Debug, Deserialize)]
+struct PrepareBody {
+    name: String,
+    #[serde(default)]
+    bindings: BTreeMap<String, String>,
+    #[serde(default)]
+    state: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct PlanBody {
+    #[serde(default)]
+    state: BTreeMap<String, String>,
+    #[serde(default)]
+    goal: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Deserialize)]
 struct SkillDemosBody {
     name: String,
     #[serde(default)]
@@ -200,6 +217,35 @@ async fn teach_skill_traces(
     }
 }
 
+async fn plan_skill(
+    State(state): State<AppState>,
+    Json(body): Json<PlanBody>,
+) -> Json<ApiResponse> {
+    let agent = state.agent.lock().expect("agent lock");
+    let planner = zera_core::SkillPlanner::new(agent.memory.skills.clone());
+    let world = zera_core::SymbolicWorldModel::default();
+    let goal = zera_core::Goal {
+        id: "api".into(),
+        description: "API goal".into(),
+        condition: body.goal,
+    };
+    match planner.best_match(&zera_core::State::new(body.state), &goal, &world) {
+        Some(matched) => Json(ApiResponse::ok("找到可执行技能", Some(json!(matched)))),
+        None => Json(ApiResponse::error("没有技能能同时满足目标与前置条件")),
+    }
+}
+
+async fn prepare_skill(
+    State(state): State<AppState>,
+    Json(body): Json<PrepareBody>,
+) -> Json<ApiResponse> {
+    let agent = state.agent.lock().expect("agent lock");
+    match agent.prepare_skill(&body.name, &body.bindings, &body.state) {
+        Ok(prepared) => Json(ApiResponse::ok("技能可执行", Some(json!(prepared)))),
+        Err(err) => Json(ApiResponse::error(err.to_string())),
+    }
+}
+
 async fn instantiate_skill(
     State(state): State<AppState>,
     Json(body): Json<SkillRunBody>,
@@ -260,6 +306,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/teach_skill_demos", post(teach_skill_demos))
         .route("/api/teach_skill_traces", post(teach_skill_traces))
         .route("/api/instantiate_skill", post(instantiate_skill))
+        .route("/api/prepare_skill", post(prepare_skill))
+        .route("/api/plan_skill", post(plan_skill))
         .route("/api/correct", post(correct))
         .route("/api/ask", post(ask))
         .route("/api/command", post(command))

@@ -79,11 +79,12 @@ If you came for a 47-layer prompt chain called “cognition”, this is not it.
 | Infer a precondition from demo traces | ✅ |
 | Learn a symbolic world model with confidence/uncertainty | ✅ |
 | Multi-step plan, tool failure → replan, bounded retries | ✅ |
-| Skill planner that *uses* the world model | 🚧 M3.5 |
-| Real sandbox tool execution | 🚧 M3.5 |
+| Skill planner that *uses* the world model | ✅ M3.5 |
+| Real sandbox tool execution | ✅ file sandbox |
 | Continuous/visual world model, autonomy, culture | 🔭 roadmap |
 
-**M3 core is complete and tested; M3.5 is the next integration step.**
+**M3 core and the M3.5 primitives are complete and tested. Next: compose
+skills and wire the file sandbox into the agent/daemon.**
 See [docs/m3-acceptance.md](docs/m3-acceptance.md) for the honest boundary.
 
 ## Architecture
@@ -99,6 +100,7 @@ See [docs/m3-acceptance.md](docs/m3-acceptance.md) for the honest boundary.
 │  /api/teach  /api/teach_action               │
 │  /api/teach_skill  /api/teach_skill_demos    │
 │  /api/teach_skill_traces  /api/command       │
+│  /api/plan_skill  /api/prepare_skill         │
 └───────────────────────┬──────────────────────┘
                         │
 ┌───────────────────────▼──────────────────────┐
@@ -119,6 +121,7 @@ Design details:
 - [Loop design](docs/loop-v1.md)
 - [Development loop](docs/dev-loop.md)
 - [M3 design review](docs/m3-design-review.md)
+- [M3.5 acceptance](docs/m3.5-acceptance.md)
 
 ## Quickstart
 
@@ -236,7 +239,8 @@ three-step plans, tool-failure replanning, and replan limits.
 - [x] M2 — one demo → parameterised skill → new object
 - [x] M2.5 — two demos → parameters discovered automatically
 - [x] M3 — precondition inference, symbolic world model, replanning
-- [ ] M3.5 — planner uses world model + preconditions; real sandbox tool
+- [x] M3.5 — planner uses world model + preconditions; file sandbox
+- [ ] M3.6 — compose skills; wire the sandbox into agent/daemon
 - [ ] M4 — continual learning, transfer, retention
 - [ ] M5 — self-generated goals, open-ended curriculum
 - [ ] M6 — social learning / cumulative culture

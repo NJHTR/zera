@@ -55,6 +55,19 @@ pub struct SkillLibrary {
     pub next_id: u64,
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PreparedSkill {
+    pub actions: Vec<Action>,
+    pub precondition: Facts,
+    pub postcondition: Facts,
+}
+
+#[derive(Debug, Error)]
+pub enum PrepareError {
+    #[error("precondition not met: {missing:?}")]
+    Precondition { missing: Facts },
+}
+
 fn substitute(value: &str, bindings: &Facts) -> String {
     if let Some(name) = value.strip_prefix('$') {
         bindings
@@ -93,6 +106,23 @@ impl Skill {
         self.precondition_for(bindings)
             .iter()
             .all(|(key, value)| state.get(key) == Some(value))
+    }
+
+    pub fn prepare(&self, state: &Facts, bindings: &Facts) -> Result<PreparedSkill, PrepareError> {
+        let precondition = self.precondition_for(bindings);
+        let missing = precondition
+            .iter()
+            .filter(|(key, value)| state.get(*key) != Some(*value))
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect::<Facts>();
+        if !missing.is_empty() {
+            return Err(PrepareError::Precondition { missing });
+        }
+        Ok(PreparedSkill {
+            actions: self.instantiate(bindings),
+            precondition,
+            postcondition: self.instantiated_postcondition(bindings),
+        })
     }
 }
 

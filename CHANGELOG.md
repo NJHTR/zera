@@ -2,6 +2,19 @@
 
 All notable changes to Zera are documented here.
 
+## [Unreleased]
+
+### Added
+
+- M3.5: `SkillPlanner` binds a learned skill's postcondition parameters to the
+  goal, checks preconditions, and scores candidates with world-model confidence.
+- M3.5: `Agent::prepare_skill` enforces preconditions before execution and
+  reports missing facts.
+- M3.5: prediction/observation mismatch triggers replanning.
+- M3.5: `FileSandbox` file-only actuator (`write_file`, `read_file`,
+  `make_dir`) with path-traversal rejection.
+- API: `POST /api/plan_skill`, `POST /api/prepare_skill`.
+
 ## [0.1.0] — 2026-12-01
 
 ### Added
@@ -22,7 +35,7 @@ All notable changes to Zera are documented here.
 
 ### Known limitations
 
-- The planner does not yet use the world model to choose actions (M3.5).
-- Skill preconditions are not enforced by the agent before execution.
-- The executor is a symbolic demo, not a real sandbox.
-- No continuous/visual world model, autonomy, or culture yet.
+- The planner selects one skill at a time and does not compose skills yet
+  (M3.6).
+- The daemon's plan endpoint uses an empty world model; confidence is 0 there.
+- The file sandbox is not yet wired into the agent/daemon.

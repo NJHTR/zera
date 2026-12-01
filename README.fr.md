@@ -68,11 +68,11 @@ Le dépôt a été renommé de `huggingwd` en `zera` ; les anciens liens redirig
 | Inférer une précondition depuis les traces | ✅ |
 | Modèle du monde symbolique avec confiance/incertitude | ✅ |
 | Plan multi-étapes, échec d'outil → replanification, limites | ✅ |
-| Planificateur utilisant réellement le modèle du monde | 🚧 M3.5 |
-| Exécution réelle en sandbox | 🚧 M3.5 |
+| Planificateur utilisant réellement le modèle du monde | ✅ M3.5 |
+| Exécution réelle en sandbox | ✅ M3.5 |
 | Modèle continu/visuel, autonomie, culture | 🔭 feuille de route |
 
-**Le cœur M3 est terminé et testé ; M3.5 est la prochaine intégration.**  
+**Le cœur M3 et les bases M3.5 sont terminés et testés. Ensuite : composer les compétences et intégrer la sandbox à l'agent/daemon.**  
 Limites honnêtes : [docs/m3-acceptance.md](docs/m3-acceptance.md).
 
 ## Architecture
@@ -186,7 +186,7 @@ cd apps/console && pnpm build
 - [x] M2 — une démo → compétence paramétrée
 - [x] M2.5 — deux démos → paramètres automatiques
 - [x] M3 — précondition, modèle symbolique, replanification
-- [ ] M3.5 — planificateur utilisant le modèle, vraie sandbox
+- [x] M3.5 — planificateur utilisant le modèle, vraie sandbox
 - [ ] M4 — apprentissage continu, transfert, rétention
 - [ ] M5 — buts autonomes, curriculum ouvert
 - [ ] M6 — apprentissage social / culture cumulative

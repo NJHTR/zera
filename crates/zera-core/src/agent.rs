@@ -9,8 +9,8 @@ use thiserror::Error;
 use crate::memory::{normalize_word, ActionPattern, Concept, Memory, MemoryStatus};
 use crate::runtime::Action;
 use crate::skill::{
-    induce_skill, induce_skill_from_demos, induce_skill_from_traces, Facts, InduceError, Skill,
-    SkillDemo,
+    induce_skill, induce_skill_from_demos, induce_skill_from_traces, Facts, InduceError,
+    PrepareError, PreparedSkill, Skill, SkillDemo,
 };
 use crate::store::{Store, StoreError};
 
@@ -24,6 +24,10 @@ pub enum AgentError {
     EmptyName,
     #[error("induction: {0}")]
     Induce(#[from] InduceError),
+    #[error("unknown skill: {0}")]
+    UnknownSkill(String),
+    #[error("prepare: {0}")]
+    Prepare(#[from] PrepareError),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -192,6 +196,20 @@ impl Agent {
             skill.instantiate(bindings),
             skill.instantiated_postcondition(bindings),
         ))
+    }
+
+    pub fn prepare_skill(
+        &self,
+        name: &str,
+        bindings: &Facts,
+        state: &Facts,
+    ) -> Result<PreparedSkill, AgentError> {
+        let skill = self
+            .memory
+            .skills
+            .find(name)
+            .ok_or_else(|| AgentError::UnknownSkill(name.to_string()))?;
+        Ok(skill.prepare(state, bindings)?)
     }
 
     pub fn correct(
