@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Genesis is early research; please include a minimal reproduction.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Actual behavior, error output, logs.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. cargo run -p genesis-daemon -- data
+        2. curl ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit / version
+      placeholder: v0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - core (memory / skills / loop)
+        - daemon / API
+        - console
+        - docs
+        - other
+    validations:
+      required: true

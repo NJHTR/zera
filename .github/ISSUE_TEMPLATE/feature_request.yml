@@ -1,0 +1,44 @@
+name: Feature / design proposal
+description: Propose a behavior or a change of direction
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a **change of design direction**, read docs/branching.md first.
+        Route changes require a `feat/route-*` branch, a worktree, and an ADR.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or wrong today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Concrete behavior, API, and acceptance criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: route
+    attributes:
+      label: Is this a change of design direction?
+      options:
+        - "No"
+        - "Yes — I will open a feat/route-* branch and ADR"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules
+      options:
+        - label: No new hardcoded "intelligence" branch
+        - label: I will add an acceptance test
+        - label: I will update the relevant docs/acceptance record
