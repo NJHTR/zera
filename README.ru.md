@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **Обучаемый и постоянно развивающийся цифровой детёныш.**
 
@@ -20,7 +20,7 @@
 
 ---
 
-Genesis — **не чат-бот** и **не обёртка над LLM**.
+Zera — **не чат-бот** и **не обёртка над LLM**.
 
 Это небольшой развивающийся агент, который рождается с пустой памятью.
 Воспитатель учит его словам, действиям и навыкам. Он проверяет то, что
@@ -31,6 +31,13 @@ Genesis — **не чат-бот** и **не обёртка над LLM**.
 > предобученная языковая модель не думает за него?**
 
 Это рабочий прототип, а не ответ.
+
+## Название
+
+**Zera** (иврит **זֶרַע**) означает «семя» или «потомство» — Бытие 1:11, 3:15,
+12:7. Это имя системы, которая начинается с малого, растёт через обучение и
+может передаваться дальше, не претендуя на душу или сознание. Slug репозитория
+остаётся `huggingwd`, чтобы не ломать существующие ссылки.
 
 ## Зачем
 
@@ -67,7 +74,7 @@ Genesis — **не чат-бот** и **не обёртка над LLM**.
         │ HTTP / JSON (127.0.0.1:8787)
 Демон Rust (axum)
         │
-genesis-core (Rust, без LLM)
+zera-core (Rust, без LLM)
   Memory · SkillLibrary · WorldModel · Runtime loop · Verifier
         │
 data/state.json · data/events.jsonl
@@ -86,7 +93,7 @@ data/state.json · data/events.jsonl
 ```bash
 git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # другой терминал
 cd apps/console
@@ -148,8 +155,8 @@ curl -s localhost:8787/api/teach_skill_demos \
 
 ```text
 crates/
-  genesis-core/     память, навыки, цикл, модель мира
-  genesis-daemon/   HTTP-демон (axum)
+  zera-core/     память, навыки, цикл, модель мира
+  zera-daemon/   HTTP-демон (axum)
 apps/
   console/          консоль TypeScript + React + Vite
 docs/               дизайн, приёмка, ветки, open source
@@ -212,4 +219,4 @@ git worktree add ../huggingwd-route-x -b feat/route-x
 
 ## Лицензия
 
-MIT © 2026 NJHTR и участники Genesis. [LICENSE](LICENSE).
+MIT © 2026 NJHTR и участники Zera. [LICENSE](LICENSE).

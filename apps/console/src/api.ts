@@ -12,7 +12,7 @@ export type Status = {
   episodes: number;
 };
 
-const BASE = (import.meta.env.VITE_GENESIS_API as string | undefined) ?? "http://127.0.0.1:8787";
+const BASE = (import.meta.env.VITE_ZERA_API as string | undefined) ?? "http://127.0.0.1:8787";
 
 async function post(path: string, body: unknown): Promise<ApiResponse> {
   const res = await fetch(`${BASE}${path}`, {

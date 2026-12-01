@@ -1,4 +1,4 @@
-//! The Genesis loop skeleton.
+//! The Zera loop skeleton.
 //!
 //! This module deliberately contains **no intelligence**. It defines the
 //! contracts and the control flow; concrete sensors, actuators, planners,

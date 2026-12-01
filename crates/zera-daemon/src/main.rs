@@ -1,4 +1,4 @@
-//! Loopback HTTP daemon for the Genesis infant.
+//! Loopback HTTP daemon for the Zera infant.
 //!
 //! The daemon owns the agent state; the teaching console is a thin client.
 
@@ -8,10 +8,10 @@ use std::sync::{Arc, Mutex};
 use axum::extract::State;
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use genesis_core::{Action, Agent, ApiResponse, CommandOutcome};
 use serde::Deserialize;
 use serde_json::json;
 use tower_http::cors::CorsLayer;
+use zera_core::{Action, Agent, ApiResponse, CommandOutcome};
 
 #[derive(Clone)]
 struct AppState {
@@ -180,7 +180,7 @@ async fn teach_skill_traces(
     let demos = body
         .demos
         .into_iter()
-        .map(|demo| genesis_core::SkillDemo {
+        .map(|demo| zera_core::SkillDemo {
             before: demo.before,
             actions: demo
                 .actions
@@ -268,7 +268,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let addr = "127.0.0.1:8787";
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    println!("genesis daemon listening on http://{addr} (data: {dir})");
+    println!("zera daemon listening on http://{addr} (data: {dir})");
     axum::serve(listener, app).await?;
     Ok(())
 }

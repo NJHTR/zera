@@ -14,7 +14,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "genesis-test-{}-{}-{}",
+            "zera-test-{}-{}-{}",
             tag,
             std::process::id(),
             nanos

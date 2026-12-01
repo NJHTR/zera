@@ -80,7 +80,7 @@ export default function App() {
       setDir(res.dir ?? "");
       setError("");
     } else {
-      setError(res.error ?? "核心未启动：cargo run -p genesis-daemon -- data");
+      setError(res.error ?? "核心未启动：cargo run -p zera-daemon -- data");
     }
   }
 
@@ -109,7 +109,7 @@ export default function App() {
         <div className="brand">
           <div className="dot" />
           <div>
-            <h1>Genesis</h1>
+            <h1>Zera</h1>
             <p>一个从零被教的数字婴儿</p>
           </div>
         </div>

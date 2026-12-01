@@ -1,5 +1,5 @@
 [package]
-name = "genesis-core"
+name = "zera-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

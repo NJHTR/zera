@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Genesis is early research; please include a minimal reproduction.
+        Thanks for the report. Zera is early research; please include a minimal reproduction.
   - type: textarea
     id: what
     attributes:
@@ -24,7 +24,7 @@ body:
     attributes:
       label: Reproduction steps
       placeholder: |
-        1. cargo run -p genesis-daemon -- data
+        1. cargo run -p zera-daemon -- data
         2. curl ...
     validations:
       required: true

@@ -1,6 +1,6 @@
 # Open Source Policy
 
-Genesis is **fully open source**. This is a commitment, not a marketing label.
+Zera is **fully open source**. This is a commitment, not a marketing label.
 
 ## What "fully open" means here
 

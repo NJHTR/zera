@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/genesis-core", "crates/genesis-daemon"]
+members = ["crates/zera-core", "crates/zera-daemon"]
 
 [workspace.package]
 version = "0.1.0"

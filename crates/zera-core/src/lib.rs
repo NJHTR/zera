@@ -1,4 +1,4 @@
-//! Genesis core: a tiny, teachable, persistent digital infant.
+//! Zera core: a tiny, teachable, persistent digital infant.
 //!
 //! No language model. Words are grounded to structured concepts supplied by a
 //! caregiver; commands are parsed against the learned lexicon.

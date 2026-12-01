@@ -1,6 +1,6 @@
 # Branching & Worktrees
 
-Genesis uses a small, explicit branch model so that **design direction changes**
+Zera uses a small, explicit branch model so that **design direction changes**
 do not silently contaminate the integration branch.
 
 ## Branches

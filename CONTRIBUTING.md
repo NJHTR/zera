@@ -1,4 +1,4 @@
-# Contributing to Genesis
+# Contributing to Zera
 
 Thanks for helping build a fully open research project.
 

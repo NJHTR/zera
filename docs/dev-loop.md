@@ -1,4 +1,4 @@
-# Genesis Development Loop
+# Zera Development Loop
 
 > 目标：用固定循环持续把"玩具"变成"可验证的智能体"，不靠灵感、不靠每次问人。
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **A teachable, persistent digital infant.**
 
@@ -20,7 +20,7 @@ Rust core · TypeScript teaching console · **no LLM in the runtime**
 
 ---
 
-Genesis is **not a chatbot** and **not an LLM wrapper**.
+Zera is **not a chatbot** and **not an LLM wrapper**.
 
 It is a small developmental agent that starts with empty memory. A caregiver
 teaches it words, actions, and skills. It verifies what it learns, keeps a
@@ -32,9 +32,16 @@ frozen model.
 
 This repository is the working prototype, not the answer.
 
+## The name
+
+**Zera** (Hebrew **זֶרַע**) means "seed" or "offspring" — Genesis 1:11, 3:15,
+12:7. It names a system that starts small and grows through teaching, without
+claiming a soul or consciousness. The repository slug remains `huggingwd` so
+existing links keep working.
+
 ## Why this exists
 
-Most agent projects are a prompt around a frozen model. Genesis explores the
+Most agent projects are a prompt around a frozen model. Zera explores the
 opposite direction:
 
 - **Learning is the product.** Memory, skills, and world models grow with use.
@@ -80,7 +87,7 @@ See [docs/m3-acceptance.md](docs/m3-acceptance.md) for the honest boundary.
 └───────────────────────┬──────────────────────┘
                         │
 ┌───────────────────────▼──────────────────────┐
-│  genesis-core (Rust, no LLM)                 │
+│  zera-core (Rust, no LLM)                 │
 │                                              │
 │  Memory        concepts · lexicon · episodes │
 │  SkillLibrary  programs · params · contracts │
@@ -107,7 +114,7 @@ git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
 
 # 1) Start the core (first run creates data/)
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # 2) In another terminal, start the teaching console
 cd apps/console
@@ -188,8 +195,8 @@ Five stores:
 
 ```text
 crates/
-  genesis-core/     memory, skills, runtime loop, world model
-  genesis-daemon/   HTTP daemon (axum), 127.0.0.1:8787
+  zera-core/     memory, skills, runtime loop, world model
+  zera-daemon/   HTTP daemon (axum), 127.0.0.1:8787
 apps/
   console/          TypeScript + React + Vite teaching console
 docs/               design, acceptance records, branching, open source
@@ -238,7 +245,7 @@ See [docs/branching.md](docs/branching.md).
 
 ## Open source
 
-Genesis is **fully open source**:
+Zera is **fully open source**:
 
 - MIT license, no CLA;
 - design docs and failed experiments are public;
@@ -259,4 +266,4 @@ to make the *conditions* for developmental intelligence testable.
 
 ## License
 
-MIT © 2026 NJHTR and Genesis contributors. See [LICENSE](LICENSE).
+MIT © 2026 NJHTR and Zera contributors. See [LICENSE](LICENSE).

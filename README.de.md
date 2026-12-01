@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **Ein lehrbares, beständiges digitales Kind.**
 
@@ -20,7 +20,7 @@ Rust-Kern · TypeScript-Lehrkonsole · **kein LLM zur Laufzeit**
 
 ---
 
-Genesis ist **kein Chatbot** und **kein LLM-Wrapper**.
+Zera ist **kein Chatbot** und **kein LLM-Wrapper**.
 
 Es ist ein kleiner entwicklungsfähiger Agent, der mit leerem Gedächtnis geboren
 wird. Ein Betreuer lehrt ihn Wörter, Handlungen und Fähigkeiten. Er prüft, was
@@ -31,6 +31,13 @@ geschlossenen Schleife statt in einem eingefrorenen Modell.
 > ein vortrainiertes Sprachmodell das Denken übernimmt?**
 
 Dieses Repository ist ein Arbeitsprototyp, nicht die Antwort.
+
+## Der Name
+
+**Zera** (hebräisch **זֶרַע**) bedeutet „Samen“ oder „Nachkomme“ — Genesis 1,11;
+3,15; 12,7. Der Name steht für ein System, das klein beginnt, durch Lehre
+wächst und weitergegeben werden kann, ohne Seele oder Bewusstsein zu
+beanspruchen. Der Repository-Slug bleibt aus Link-Stabilität `huggingwd`.
 
 ## Warum
 
@@ -69,7 +76,7 @@ TypeScript-Lehrkonsole (Vite + React)
         │ HTTP / JSON (127.0.0.1:8787)
 Rust-Daemon (axum)
         │
-genesis-core (Rust, kein LLM)
+zera-core (Rust, kein LLM)
   Memory · SkillLibrary · WorldModel · Runtime loop · Verifier
         │
 data/state.json · data/events.jsonl
@@ -88,7 +95,7 @@ Rust 1.80+, Node.js 20+, pnpm 11.
 ```bash
 git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # anderes Terminal
 cd apps/console
@@ -150,8 +157,8 @@ Fünf Speicher: `EpisodicLog`, `SemanticGraph`, `WorldModel`, `SkillLibrary`,
 
 ```text
 crates/
-  genesis-core/     Gedächtnis, Fähigkeiten, Loop, Weltmodell
-  genesis-daemon/   HTTP-Daemon (axum)
+  zera-core/     Gedächtnis, Fähigkeiten, Loop, Weltmodell
+  zera-daemon/   HTTP-Daemon (axum)
 apps/
   console/          TypeScript + React + Vite Lehrkonsole
 docs/               Design, Abnahme, Branches, Open Source
@@ -214,4 +221,4 @@ Bedingungen entwicklungsfähiger Intelligenz testbar zu machen.
 
 ## Lizenz
 
-MIT © 2026 NJHTR and Genesis contributors. [LICENSE](LICENSE).
+MIT © 2026 NJHTR and Zera contributors. [LICENSE](LICENSE).

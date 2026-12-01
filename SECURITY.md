@@ -2,7 +2,7 @@
 
 ## Scope
 
-Genesis is an **early research prototype**. It is not designed for production,
+Zera is an **early research prototype**. It is not designed for production,
 multi-tenant, or adversarial environments.
 
 Do not connect it to:

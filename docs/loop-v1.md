@@ -1,4 +1,4 @@
-# Genesis Loop v1
+# Zera Loop v1
 
 > 目标：把"智能"实现为一个**持续把经验变成可验证技能与预测模型**的闭环，而不是一个静态模型或一堆硬编码规则。
 
@@ -213,7 +213,7 @@ trait SkillInducer { fn induce(&self, episode: &Episode) -> Option<Skill>; }
 
 ## 12. 现在这版玩具怎么接上
 
-当前 `genesis-core` 已有：
+当前 `zera-core` 已有：
 
 - `Memory`（概念/词/经历）；
 - `Agent`（教词/纠正/指令）；

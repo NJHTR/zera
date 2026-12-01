@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **Un enfant numérique enseignable et persistant.**
 
@@ -20,7 +20,7 @@ Cœur Rust · Console d'enseignement TypeScript · **aucun LLM à l'exécution**
 
 ---
 
-Genesis n'est **pas un chatbot** et **pas un wrapper de LLM**.
+Zera n'est **pas un chatbot** et **pas un wrapper de LLM**.
 
 C'est un petit agent développemental qui naît avec une mémoire vide. Un soignant
 lui enseigne des mots, des actions et des compétences. Il vérifie ce qu'il
@@ -31,6 +31,13 @@ une boucle fermée plutôt que dans un modèle figé.
 > sans qu'un modèle de langage pré-entraîné pense à sa place ?**
 
 Ce dépôt est un prototype de travail, pas la réponse.
+
+## Le nom
+
+**Zera** (hébreu **זֶרַע**) signifie « semence » ou « descendance » — Genèse
+1.11, 3.15, 12.7. Le nom décrit un système qui commence petit, grandit par
+l'enseignement et peut être transmis, sans revendiquer une âme ou une conscience.
+Le slug du dépôt reste `huggingwd` pour ne pas casser les liens existants.
 
 ## Pourquoi
 
@@ -70,7 +77,7 @@ Console d'enseignement TypeScript (Vite + React)
         │ HTTP / JSON (127.0.0.1:8787)
 Démon Rust (axum)
         │
-genesis-core (Rust, sans LLM)
+zera-core (Rust, sans LLM)
   Memory · SkillLibrary · WorldModel · Runtime loop · Verifier
         │
 data/state.json · data/events.jsonl
@@ -89,7 +96,7 @@ Rust 1.80+, Node.js 20+, pnpm 11.
 ```bash
 git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # autre terminal
 cd apps/console
@@ -152,8 +159,8 @@ Cinq mémoires : `EpisodicLog`, `SemanticGraph`, `WorldModel`, `SkillLibrary`,
 
 ```text
 crates/
-  genesis-core/     mémoire, compétences, boucle, modèle du monde
-  genesis-daemon/   démon HTTP (axum)
+  zera-core/     mémoire, compétences, boucle, modèle du monde
+  zera-daemon/   démon HTTP (axum)
 apps/
   console/          console TypeScript + React + Vite
 docs/               conception, acceptation, branches, open source
@@ -216,4 +223,4 @@ rendre testables les conditions d'une intelligence développementale.
 
 ## Licence
 
-MIT © 2026 NJHTR et contributeurs Genesis. [LICENSE](LICENSE).
+MIT © 2026 NJHTR et contributeurs Zera. [LICENSE](LICENSE).

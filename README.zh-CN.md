@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **一个可以被教、会持续成长的数字婴儿。**
 
@@ -20,7 +20,7 @@ Rust 核心 · TypeScript 教学控制台 · **运行时不用 LLM**
 
 ---
 
-Genesis **不是聊天机器人**，也**不是 LLM 套壳**。
+Zera **不是聊天机器人**，也**不是 LLM 套壳**。
 
 它是一个很小的发育式智能体：出生时记忆为空，由照护者教它词、动作和技能；
 它会验证自己学到的东西，维护持久的技能库，并通过闭环持续变强，而不是
@@ -30,9 +30,15 @@ Genesis **不是聊天机器人**，也**不是 LLM 套壳**。
 
 这个仓库是工作原型，不是答案。
 
+## 名字
+
+**Zera（זֶרַע）** 是希伯来语"种子/后裔"，出自《创世记》1:11、3:15、12:7。  
+它描述一个从很小开始、通过被教而生长、并且可以传承的系统；不宣称灵魂或意识。  
+仓库 slug 暂时保留 `huggingwd`，避免已有链接失效。
+
 ## 为什么做这个
 
-大多数 agent 项目是"冻结模型 + 提示词"。Genesis 走反方向：
+大多数 agent 项目是"冻结模型 + 提示词"。Zera 走反方向：
 
 - **学习本身就是产品**：记忆、技能、世界模型随使用增长；
 - **语言只是接口，不是底座**：核心和 daemon 运行时都不需要语言模型；
@@ -74,7 +80,7 @@ Genesis **不是聊天机器人**，也**不是 LLM 套壳**。
 └───────────────────────┬──────────────────────┘
                         │
 ┌───────────────────────▼──────────────────────┐
-│  genesis-core（Rust，无 LLM）                │
+│  zera-core（Rust，无 LLM）                │
 │                                              │
 │  Memory        概念 · 词表 · 经历             │
 │  SkillLibrary  程序 · 参数 · 前后条件         │
@@ -101,7 +107,7 @@ git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
 
 # 1) 启动核心（第一次会出生，创建 data/）
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # 2) 另开终端，启动教学控制台
 cd apps/console
@@ -180,8 +186,8 @@ curl -s localhost:8787/api/teach_skill_demos \
 
 ```text
 crates/
-  genesis-core/     记忆、技能、运行时 loop、世界模型
-  genesis-daemon/   HTTP daemon（axum），127.0.0.1:8787
+  zera-core/     记忆、技能、运行时 loop、世界模型
+  zera-daemon/   HTTP daemon（axum），127.0.0.1:8787
 apps/
   console/          TypeScript + React + Vite 教学控制台
 docs/               设计、验收记录、分支规范、开源说明
@@ -228,7 +234,7 @@ git worktree add ../huggingwd-route-x -b feat/route-x
 
 ## 完全开源
 
-Genesis 是**完全开放**的：
+Zera 是**完全开放**的：
 
 - MIT 许可证，无 CLA；
 - 设计文档和失败实验都公开；
@@ -248,4 +254,4 @@ Genesis 是**完全开放**的：
 
 ## License
 
-MIT © 2026 NJHTR 与 Genesis 贡献者。见 [LICENSE](LICENSE)。
+MIT © 2026 NJHTR 与 Zera 贡献者。见 [LICENSE](LICENSE)。

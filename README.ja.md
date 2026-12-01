@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/genesis-mark.svg" width="88" alt="Genesis mark" />
+<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
 
-# Genesis
+# Zera
 
 **教えられ、成長し続けるデジタルな幼体。**
 
@@ -20,7 +20,7 @@ Rust コア · TypeScript 教学コンソール · **実行時に LLM を使わ�
 
 ---
 
-Genesis は**チャットボットではなく**、**LLM のラッパーでもありません**。
+Zera は**チャットボットではなく**、**LLM のラッパーでもありません**。
 
 記憶が空の状態で生まれ、養育者から言葉・動作・スキルを学ぶ小さな発達型
 エージェントです。学んだことを検証し、永続的なスキルライブラリを保ち、
@@ -30,6 +30,13 @@ Genesis は**チャットボットではなく**、**LLM のラッパーでも�
 > 経験から育てられるのか？**
 
 これは作業中のプロトタイプであり、答えではありません。
+
+## 名前
+
+**Zera（זֶרַע）** はヘブライ語で「種／子孫」を意味します（創世記 1:11、3:15、12:7）。
+小さく生まれ、教えられて育ち、受け継がれるシステムの名前です。霊魂や意識を
+主張するものではありません。リポジトリ slug は既存リンク維持のため
+`huggingwd` のままです。
 
 ## なぜ作るのか
 
@@ -65,7 +72,7 @@ TypeScript 教学コンソール（Vite + React）
         │ HTTP / JSON (127.0.0.1:8787)
 Rust daemon（axum）
         │
-genesis-core（Rust、LLM なし）
+zera-core（Rust、LLM なし）
   Memory · SkillLibrary · WorldModel · Runtime loop · Verifier
         │
 data/state.json · data/events.jsonl
@@ -84,7 +91,7 @@ Rust 1.80+、Node.js 20+、pnpm 11 が必要です。
 ```bash
 git clone https://github.com/NJHTR/huggingwd.git
 cd huggingwd
-cargo run -p genesis-daemon -- data
+cargo run -p zera-daemon -- data
 
 # 別ターミナル
 cd apps/console
@@ -146,8 +153,8 @@ curl -s localhost:8787/api/teach_skill_demos \
 
 ```text
 crates/
-  genesis-core/     記憶・スキル・実行ループ・世界モデル
-  genesis-daemon/   HTTP daemon（axum）
+  zera-core/     記憶・スキル・実行ループ・世界モデル
+  zera-daemon/   HTTP daemon（axum）
 apps/
   console/          TypeScript + React + Vite 教学コンソール
 docs/               設計・受け入れ記録・ブランチ・オープンソース
@@ -210,4 +217,4 @@ git worktree add ../huggingwd-route-x -b feat/route-x
 
 ## ライセンス
 
-MIT © 2026 NJHTR and Genesis contributors. [LICENSE](LICENSE)。
+MIT © 2026 NJHTR and Zera contributors. [LICENSE](LICENSE)。
