@@ -15,6 +15,11 @@ Rust core · TypeScript teaching console · **no LLM in the runtime**
 ![node](https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![no LLM](https://img.shields.io/badge/runtime-no%20LLM-3fb950)
+![stars](https://img.shields.io/github/stars/NJHTR/zera?style=flat-square&logo=github)
+![forks](https://img.shields.io/github/forks/NJHTR/zera?style=flat-square&logo=github)
+![issues](https://img.shields.io/github/issues/NJHTR/zera?style=flat-square)
+![last commit](https://img.shields.io/github/last-commit/NJHTR/zera?style=flat-square)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 </div>
 
@@ -36,8 +41,8 @@ This repository is the working prototype, not the answer.
 
 **Zera** (Hebrew **זֶרַע**) means "seed" or "offspring" — Genesis 1:11, 3:15,
 12:7. It names a system that starts small and grows through teaching, without
-claiming a soul or consciousness. The repository slug remains `huggingwd` so
-existing links keep working.
+claiming a soul or consciousness. The repository was renamed from `huggingwd`
+to `zera`; old links redirect automatically.
 
 ## Why this exists
 
@@ -51,6 +56,16 @@ opposite direction:
   after a test passes; self-reported success is not accepted.
 - **Hardcoding has a boundary.** Safety, protocols, and storage may be fixed.
   Intelligence — word meaning, intents, skills, world model — must be learned.
+
+## Why star it? (honest answers)
+
+- You want an agent that remembers what **you** taught it.
+- You believe “no LLM in the runtime” is a valid research question.
+- You prefer documented failures over another 10x AGI claim.
+- You want to watch a seed grow, not prompt someone else's wrapper.
+- You want to teach a machine your words, not rent someone else's.
+
+If you came for a 47-layer prompt chain called “cognition”, this is not it.
 
 ## What works today
 
@@ -110,8 +125,8 @@ Design details:
 Requirements: Rust 1.80+, Node.js 20+, pnpm 11.
 
 ```bash
-git clone https://github.com/NJHTR/huggingwd.git
-cd huggingwd
+git clone https://github.com/NJHTR/zera.git
+cd zera
 
 # 1) Start the core (first run creates data/)
 cargo run -p zera-daemon -- data
@@ -237,7 +252,7 @@ Route changes must go through a branch + worktree + ADR, not a direct edit on
 `dev`:
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # write docs/architecture/adr-*.md, then PR to dev
 ```
 
@@ -263,6 +278,28 @@ real sandbox. See [SECURITY.md](SECURITY.md).
 
 It is **not AGI**, not a JARVIS, and does not claim consciousness. The goal is
 to make the *conditions* for developmental intelligence testable.
+
+## Anti-hype guarantee
+
+- No “AGI next week”.
+- No hidden enterprise edition.
+- No benchmark screenshot without a reproducible command.
+- No silent LLM call in the runtime.
+- If it fails, the failure stays in `docs/`.
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#NJHTR/zera&Date">
+  <img src="https://api.star-history.com/svg?repos=NJHTR/zera&type=Date" alt="Star History Chart" />
+</a>
+
+## Contributors
+
+<a href="https://github.com/NJHTR/zera/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NJHTR/zera" alt="Contributors" />
+</a>
+
+Be the first contributor. Bring a failed experiment.
 
 ## License
 

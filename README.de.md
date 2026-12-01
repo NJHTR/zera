@@ -15,6 +15,11 @@ Rust-Kern · TypeScript-Lehrkonsole · **kein LLM zur Laufzeit**
 ![node](https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![no LLM](https://img.shields.io/badge/runtime-no%20LLM-3fb950)
+![stars](https://img.shields.io/github/stars/NJHTR/zera?style=flat-square&logo=github)
+![forks](https://img.shields.io/github/forks/NJHTR/zera?style=flat-square&logo=github)
+![issues](https://img.shields.io/github/issues/NJHTR/zera?style=flat-square)
+![last commit](https://img.shields.io/github/last-commit/NJHTR/zera?style=flat-square)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 </div>
 
@@ -37,7 +42,7 @@ Dieses Repository ist ein Arbeitsprototyp, nicht die Antwort.
 **Zera** (hebräisch **זֶרַע**) bedeutet „Samen“ oder „Nachkomme“ — Genesis 1,11;
 3,15; 12,7. Der Name steht für ein System, das klein beginnt, durch Lehre
 wächst und weitergegeben werden kann, ohne Seele oder Bewusstsein zu
-beanspruchen. Der Repository-Slug bleibt aus Link-Stabilität `huggingwd`.
+beanspruchen. Das Repository wurde von `huggingwd` in `zera` umbenannt; alte Links werden automatisch weitergeleitet.
 
 ## Warum
 
@@ -93,8 +98,8 @@ Entwurf:
 Rust 1.80+, Node.js 20+, pnpm 11.
 
 ```bash
-git clone https://github.com/NJHTR/huggingwd.git
-cd huggingwd
+git clone https://github.com/NJHTR/zera.git
+cd zera
 cargo run -p zera-daemon -- data
 
 # anderes Terminal
@@ -194,7 +199,7 @@ cd apps/console && pnpm build
 Richtungswechsel über Branch + Worktree + ADR:
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # docs/architecture/adr-*.md schreiben, PR nach dev
 ```
 
@@ -218,6 +223,20 @@ Sandbox. Siehe [SECURITY.md](SECURITY.md).
 
 **Kein AGI, kein JARVIS**, kein Anspruch auf Bewusstsein. Ziel ist, die
 Bedingungen entwicklungsfähiger Intelligenz testbar zu machen.
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#NJHTR/zera&Date">
+  <img src="https://api.star-history.com/svg?repos=NJHTR/zera&type=Date" alt="Star History Chart" />
+</a>
+
+## Mitwirkende
+
+<a href="https://github.com/NJHTR/zera/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NJHTR/zera" alt="Contributors" />
+</a>
+
+Be the first contributor. Bring a failed experiment.
 
 ## Lizenz
 

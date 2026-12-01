@@ -15,6 +15,11 @@ Rust コア · TypeScript 教学コンソール · **実行時に LLM を使わ�
 ![node](https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![no LLM](https://img.shields.io/badge/runtime-no%20LLM-3fb950)
+![stars](https://img.shields.io/github/stars/NJHTR/zera?style=flat-square&logo=github)
+![forks](https://img.shields.io/github/forks/NJHTR/zera?style=flat-square&logo=github)
+![issues](https://img.shields.io/github/issues/NJHTR/zera?style=flat-square)
+![last commit](https://img.shields.io/github/last-commit/NJHTR/zera?style=flat-square)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 </div>
 
@@ -35,8 +40,7 @@ Zera は**チャットボットではなく**、**LLM のラッパーでもあ�
 
 **Zera（זֶרַע）** はヘブライ語で「種／子孫」を意味します（創世記 1:11、3:15、12:7）。
 小さく生まれ、教えられて育ち、受け継がれるシステムの名前です。霊魂や意識を
-主張するものではありません。リポジトリ slug は既存リンク維持のため
-`huggingwd` のままです。
+主張するものではありません。リポジトリは `huggingwd` から `zera` に改名されました。旧リンクは自動転送されます。
 
 ## なぜ作るのか
 
@@ -89,8 +93,8 @@ data/state.json · data/events.jsonl
 Rust 1.80+、Node.js 20+、pnpm 11 が必要です。
 
 ```bash
-git clone https://github.com/NJHTR/huggingwd.git
-cd huggingwd
+git clone https://github.com/NJHTR/zera.git
+cd zera
 cargo run -p zera-daemon -- data
 
 # 別ターミナル
@@ -190,7 +194,7 @@ cd apps/console && pnpm build
 方向変更はブランチ＋worktree＋ADR で：
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # docs/architecture/adr-*.md を書き、dev へ PR
 ```
 
@@ -214,6 +218,20 @@ git worktree add ../huggingwd-route-x -b feat/route-x
 
 **AGI でも JARVIS でもなく**、意識も主張しません。発達型知能の条件を
 検証可能にすることが目的です。
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#NJHTR/zera&Date">
+  <img src="https://api.star-history.com/svg?repos=NJHTR/zera&type=Date" alt="Star History Chart" />
+</a>
+
+## コントリビューター
+
+<a href="https://github.com/NJHTR/zera/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NJHTR/zera" alt="Contributors" />
+</a>
+
+Be the first contributor. Bring a failed experiment.
 
 ## ライセンス
 

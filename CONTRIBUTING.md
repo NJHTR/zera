@@ -32,7 +32,7 @@ pnpm build
 Route changes use a branch + worktree + ADR, never a direct edit on `dev`:
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # write docs/architecture/adr-*.md
 # PR to dev
 ```

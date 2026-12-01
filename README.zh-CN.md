@@ -15,6 +15,11 @@ Rust 核心 · TypeScript 教学控制台 · **运行时不用 LLM**
 ![node](https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![no LLM](https://img.shields.io/badge/runtime-no%20LLM-3fb950)
+![stars](https://img.shields.io/github/stars/NJHTR/zera?style=flat-square&logo=github)
+![forks](https://img.shields.io/github/forks/NJHTR/zera?style=flat-square&logo=github)
+![issues](https://img.shields.io/github/issues/NJHTR/zera?style=flat-square)
+![last commit](https://img.shields.io/github/last-commit/NJHTR/zera?style=flat-square)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 </div>
 
@@ -34,7 +39,17 @@ Zera **不是聊天机器人**，也**不是 LLM 套壳**。
 
 **Zera（זֶרַע）** 是希伯来语"种子/后裔"，出自《创世记》1:11、3:15、12:7。  
 它描述一个从很小开始、通过被教而生长、并且可以传承的系统；不宣称灵魂或意识。  
-仓库 slug 暂时保留 `huggingwd`，避免已有链接失效。
+仓库已从 `huggingwd` 改名为 `zera`，旧链接会自动重定向。
+
+## 为什么点 star（诚实版）
+
+- 你想要一个**记得你教过什么**的 agent；
+- 你认为"运行时不用 LLM"是一个值得研究的问题；
+- 你更喜欢**记录失败**，而不是又一个 10x AGI 宣传；
+- 你想看一粒种子长大，而不是给别人的套壳写 prompt；
+- 你想教机器你的词，而不是租别人的模型。
+
+如果你想要的是"47 层 prompt 链叫认知"，这里不是。
 
 ## 为什么做这个
 
@@ -103,8 +118,8 @@ Zera **不是聊天机器人**，也**不是 LLM 套壳**。
 需要 Rust 1.80+、Node.js 20+、pnpm 11。
 
 ```bash
-git clone https://github.com/NJHTR/huggingwd.git
-cd huggingwd
+git clone https://github.com/NJHTR/zera.git
+cd zera
 
 # 1) 启动核心（第一次会出生，创建 data/）
 cargo run -p zera-daemon -- data
@@ -226,7 +241,7 @@ cd apps/console && pnpm build
 路线变更必须走分支 + worktree + ADR，不能直接在 `dev` 上改：
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # 写 docs/architecture/adr-*.md，然后向 dev 提 PR
 ```
 
@@ -251,6 +266,28 @@ Zera 是**完全开放**的：
 
 它**不是 AGI**，不是贾维斯，也不声称有意识。目标是让"发育式智能的条件"
 变得可测试。
+
+## 反炒作保证
+
+- 不喊"下周 AGI"；
+- 没有隐藏的闭源企业版；
+- 没有不可复现的 benchmark 截图；
+- 运行时不会偷偷调用 LLM；
+- 失败会留在 `docs/` 里。
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#NJHTR/zera&Date">
+  <img src="https://api.star-history.com/svg?repos=NJHTR/zera&type=Date" alt="Star History Chart" />
+</a>
+
+## 贡献者
+
+<a href="https://github.com/NJHTR/zera/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NJHTR/zera" alt="Contributors" />
+</a>
+
+来做第一个贡献者，带一个失败的实验来。
 
 ## License
 

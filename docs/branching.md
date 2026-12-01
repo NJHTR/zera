@@ -32,8 +32,8 @@ Do **not** edit `dev` directly. Use a worktree:
 ```bash
 # from the main checkout
 git fetch origin
-git worktree add ../huggingwd-route-x -b feat/route-x origin/dev
-cd ../huggingwd-route-x
+git worktree add ../zera-route-x -b feat/route-x origin/dev
+cd ../zera-route-x
 ```
 
 Then:
@@ -47,17 +47,17 @@ Then:
 6. remove the worktree:
 
 ```bash
-git worktree remove ../huggingwd-route-x
+git worktree remove ../zera-route-x
 ```
 
 ## Worktrees for parallel work
 
 ```bash
 # a feature
-git worktree add ../huggingwd-feat-planner -b feat/skill-planner origin/dev
+git worktree add ../zera-feat-planner -b feat/skill-planner origin/dev
 
 # a docs branch
-git worktree add ../huggingwd-docs -b docs/m3-notes origin/dev
+git worktree add ../zera-docs -b docs/m3-notes origin/dev
 ```
 
 Worktrees share the object database but have independent working directories.

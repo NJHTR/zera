@@ -15,6 +15,11 @@
 ![node](https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![no LLM](https://img.shields.io/badge/runtime-no%20LLM-3fb950)
+![stars](https://img.shields.io/github/stars/NJHTR/zera?style=flat-square&logo=github)
+![forks](https://img.shields.io/github/forks/NJHTR/zera?style=flat-square&logo=github)
+![issues](https://img.shields.io/github/issues/NJHTR/zera?style=flat-square)
+![last commit](https://img.shields.io/github/last-commit/NJHTR/zera?style=flat-square)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
 </div>
 
@@ -36,8 +41,7 @@ Zera — **не чат-бот** и **не обёртка над LLM**.
 
 **Zera** (иврит **זֶרַע**) означает «семя» или «потомство» — Бытие 1:11, 3:15,
 12:7. Это имя системы, которая начинается с малого, растёт через обучение и
-может передаваться дальше, не претендуя на душу или сознание. Slug репозитория
-остаётся `huggingwd`, чтобы не ломать существующие ссылки.
+может передаваться дальше, не претендуя на душу или сознание. Репозиторий переименован из `huggingwd` в `zera`; старые ссылки перенаправляются автоматически.
 
 ## Зачем
 
@@ -91,8 +95,8 @@ data/state.json · data/events.jsonl
 Нужны Rust 1.80+, Node.js 20+, pnpm 11.
 
 ```bash
-git clone https://github.com/NJHTR/huggingwd.git
-cd huggingwd
+git clone https://github.com/NJHTR/zera.git
+cd zera
 cargo run -p zera-daemon -- data
 
 # другой терминал
@@ -192,7 +196,7 @@ cd apps/console && pnpm build
 Смена направления — через ветку + worktree + ADR:
 
 ```bash
-git worktree add ../huggingwd-route-x -b feat/route-x
+git worktree add ../zera-route-x -b feat/route-x
 # написать docs/architecture/adr-*.md, затем PR в dev
 ```
 
@@ -216,6 +220,20 @@ git worktree add ../huggingwd-route-x -b feat/route-x
 
 **Не AGI, не JARVIS**, без претензий на сознание. Цель — сделать условия
 развивающегося интеллекта проверяемыми.
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#NJHTR/zera&Date">
+  <img src="https://api.star-history.com/svg?repos=NJHTR/zera&type=Date" alt="Star History Chart" />
+</a>
+
+## Участники
+
+<a href="https://github.com/NJHTR/zera/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=NJHTR/zera" alt="Contributors" />
+</a>
+
+Be the first contributor. Bring a failed experiment.
 
 ## Лицензия
 

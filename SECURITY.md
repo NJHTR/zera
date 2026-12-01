@@ -20,7 +20,7 @@ Please do **not** open a public issue for a security problem.
 
 Use GitHub's private security advisory:
 
-<https://github.com/NJHTR/huggingwd/security/advisories/new>
+<https://github.com/NJHTR/zera/security/advisories/new>
 
 Include:
 
