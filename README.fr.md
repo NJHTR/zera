@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/zera-mark.svg" width="88" alt="Zera mark" />
+<img src="assets/zera-icon.png" width="96" alt="Zera" />
 
 # Zera
 

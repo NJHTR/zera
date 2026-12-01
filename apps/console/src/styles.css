@@ -55,6 +55,14 @@ input:focus, textarea:focus { border-color: #2f6feb; }
 .brand { display: flex; gap: 0.8rem; align-items: center; }
 .brand h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.04em; }
 .brand p { margin: 0.2rem 0 0; color: #8b949e; font-size: 0.85rem; }
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid #30363d;
+  background: #fff;
+}
 .dot {
   width: 14px; height: 14px; border-radius: 50%;
   background: #3fb950;

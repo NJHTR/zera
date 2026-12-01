@@ -107,7 +107,7 @@ export default function App() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="dot" />
+          <img className="brand-icon" src="/zera-icon.png" alt="Zera" />
           <div>
             <h1>Zera</h1>
             <p>一个从零被教的数字婴儿</p>
