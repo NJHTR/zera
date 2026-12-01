@@ -15,6 +15,9 @@ do not silently contaminate the integration branch.
 | `docs/*` | documentation | branch from `dev` |
 | `chore/*` | build/tooling | branch from `dev` |
 
+> Until the first public release, only `dev` exists. `main` is created from
+> `dev` at `v0.1.0`, then becomes release-only.
+
 ## When the route changes
 
 A route change means at least one of:
